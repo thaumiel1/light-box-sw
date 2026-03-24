@@ -1,0 +1,11 @@
+This'll just be a place I'll note down the ideas I have in relation to this project. In general I am quite unfamiliar with DSP so this is as much a learning experience as it going to have to iterated to get to where I want it to be.
+I'll start with a quick spec so I know where I'm at.
+At a high level, this piece of software should be a demonstration and proof of concept in a way that controlling a lightshow dynamically based on live music is possible. 
+I want to use things like BeatNet (https://github.com/mjhydri/BeatNet) to do the more high level beat detection, or it may end up controlling the project on its own, im unfamiliar with how capable it is yet. Beyond just BeatNet I want to use the signals found by it to control different lighting effects based on other detected features like phases or genres. As just a pure beat-driven lightshow would probably not be very good, there's going to have to be additional programming in place to control stuff like strobing or more advanced effects.
+Preliminarily, I'll try and build a very rough architecture. 
+Distilling my ideas above, the core ideas I wanna use are:
+- Taking an algorithmic approach to simpler aspects of the beat detection. 
+- Using ML models for higher level detection, potentially a custom model for finding when new songs start playing, although that will require lots of research on my side. 
+- Using the signals from these two sources to not run lights directly but seed more definitive and human-defined effects.
+
+Starting with the basics, I'm going to have to implement a deque of some kind to store the context window for the algorithms to take into account, it'll be 30 seconds to start with but could become longer if that improves results or shorter if performance constraints become relevant. It'll store a buffer of the last 30 seconds of samples, sampled at 44.1KHz, in mono. In production this will be sampled from an analogue input, the sample rate is also preliminary and is subject to change as requirements for the project do.
