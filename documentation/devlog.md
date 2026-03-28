@@ -1,2 +1,5 @@
 2026-03-20 23:17:13 - Devlog #1 Date of project creation
 This is a project I want to to work on for a friend, it should cover the audio pipeline and processing of a live audio signal for the purposes of creating a hardware device that can create RS-485 light signals. This won't cover much of the actual implementation if and when the final device is produced, this is mostly just a research product for proof of concept. I want to take an algorithmic approach to the simpler parts of beat detection and then use the BeatNet model for the more high-level stuff, this project shouldn't cover all of it, but it should cover most of the pipeline, excluding the potential customisations done later for specific venues. Wish me luck, I never did a module on DSP.
+
+2026-03-28 22:24
+I've done a few things since the last log, specifically added a ring_buffer module to store the samples, I took preliminary measures for optimisation like avoiding copying and reallocation by pre-allocating the entire vector. Will try and do more but working on university work is a lot.
